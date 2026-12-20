@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ff6a00"><title>Patron - Soudure Express</title><style>body{font-family:Arial,sans-serif;background:#000;color:#fff;margin:0;max-width:600px;margin-inline:auto}header{background:#ff6a00;padding:15px;text-align:center;font-weight:bold;color:#000}.card{background:#1a1a1a;padding:15px;border-radius:12px;margin:15px}input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;font-size:16px;box-sizing:border-box}.btn{background:#ff6a00;color:#000;border:0;padding:12px;width:100%;border-radius:10px;font-weight:bold;font-size:16px;margin-top:8px}.g{background:#2ecc71}.m{color:#aaa;font-size:14px}.e{color:#ff5c5c}.hide{display:none}.row{padding:10px 0;border-bottom:1px solid #333}img.ph{max-width:100%;max-height:160px;border-radius:8px;margin-top:6px}.st{color:#ffb347;font-weight:bold}</style></head><body><header>🔥 SOUDURE EXPRESS PRO MAX - PATRON</header>
+<div class="card" id="lock"><h3>Code du Patron</h3><input id="pin" type="password" inputmode="numeric"><button class="btn" id="ok">Entrer</button></div>
+<div class="hide" id="app"><div class="card"><h3>Commandes</h3><div id="list" class="m">Chargement...</div></div>
+<div class="card"><h3>Mes soudeurs</h3><div id="ws"></div><input id="wn" placeholder="Nom du soudeur"><input id="wt" type="tel" placeholder="Téléphone"><button class="btn" id="wa">Ajouter le soudeur</button></div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getFirestore,collection,addDoc,doc,onSnapshot,updateDoc,setDoc,getDocs,query,where,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const db=getFirestore(initializeApp({apiKey:"AIzaSyDAbZRN_Vd1eSqi-T6myjOpK-MMXtm56dM",authDomain:"inas-soudure-express-9eb9c.firebaseapp.com",projectId:"inas-soudure-express-9eb9c",storageBucket:"inas-soudure-express-9eb9c.firebasestorage.app",messagingSenderId:"806062112524",appId:"1:806062112524:web:a72f6e5ef568ea45d15329"}));
+const $=id=>document.getElementById(id);
+const esc=s=>{const d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML};
+const num=t=>{t=String(t).replace(/\D/g,"");if(t.length===13&&t.startsWith("225"))t=t.slice(3);return t};
+const fmt=n=>Number(n).toLocaleString("fr-FR")+" FCFA";
+const LAB={attente:"🟡 Le Patron regarde ta photo et prépare le prix",devis:"💬 Le Patron te propose un prix",accepte:"🟢 Prix accepté, le Patron choisit ton soudeur",refuse:"❌ Prix refusé",validee:"🟢 Soudeur choisi, il se prépare",enroute:"🚗 Soudeur en route",terminee:"✅ Travail terminé"};
+
+const PIN="1234"; // change ce code !
+let W=[],C=[],sel={},pr={};
+$("ok").onclick=()=>{if($("pin").value===PIN){$("lock").classList.add("hide");$("app").classList.remove("hide");start()}else $("pin").value=""};
+function draw(){
+$("ws").innerHTML=W.map(w=>"<div class='row'>👷 "+esc(w.nom)+" <span class='m'>"+esc(w.tel)+"</span></div>").join("")||"<p class='m'>Aucun soudeur.</p>";
+$("list").innerHTML=C.map(o=>{let h="<div class='row'><b>"+esc(o.probleme)+"</b>"+(o.prix?" - "+fmt(o.prix):"")+(o.description?"<br>"+esc(o.description):"")+"<br>📍 "+esc(o.quartier)+" · 📞 "+esc(o.tel)+" · "+esc(o.paiement)+"<br><span class='st'>"+LAB[o.statut]+"</span>";
+if(o.soudeurNom)h+="<br>👷 "+esc(o.soudeurNom)+(o.note?" · "+"⭐".repeat(o.note):"");
+if(o.photo)h+="<br><img class='ph' src='"+o.photo+"'>";
+if(o.statut==="attente")h+="<input type='number' inputmode='numeric' placeholder='Ton prix en FCFA' data-p='"+o.id+"' value='"+(pr[o.id]||"")+"'><button class='btn' data-pv='"+o.id+"'>Envoyer le prix au client</button>";if(o.statut==="accepte")h+="<select data-s='"+o.id+"'><option value=''>Choisir un soudeur</option>"+W.map(w=>"<option value='"+w.id+"'"+(sel[o.id]===w.id?" selected":"")+">"+esc(w.nom)+"</option>").join("")+"</select><button class='btn g' data-v='"+o.id+"'>Valider et envoyer</button>";
+return h+"</div>"}).join("")||"Aucune commande.";
+$("list").querySelectorAll("[data-p]").forEach(i=>i.oninput=()=>pr[i.dataset.p]=i.value);$("list").querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>{const p=+pr[b.dataset.pv];if(!p||p<1000){alert("Entre un prix valide.");return}updateDoc(doc(db,"commandes",b.dataset.pv),{prix:p,statut:"devis"})});$("list").querySelectorAll("[data-s]").forEach(s=>s.onchange=()=>sel[s.dataset.s]=s.value);
+$("list").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const id=b.dataset.v,w=W.find(x=>x.id===sel[id]);if(!w){alert("Choisis un soudeur d’abord.");return}
+updateDoc(doc(db,"commandes",id),{statut:"validee",soudeurId:w.id,soudeurNom:w.nom})})}
+function start(){
+onSnapshot(collection(db,"soudeurs"),s=>{W=s.docs.map(d=>({id:d.id,...d.data()}));draw()});
+onSnapshot(query(collection(db,"commandes"),orderBy("createdAt","desc")),s=>{C=s.docs.map(d=>({id:d.id,...d.data()}));draw()})}
+$("wa").onclick=async()=>{const n=$("wn").value.trim(),t=num($("wt").value);if(!n||t.length!==10){alert("Nom et numéro à 10 chiffres.");return}
+await addDoc(collection(db,"soudeurs"),{nom:n,tel:t});$("wn").value="";$("wt").value=""};
+</script></body></html>
