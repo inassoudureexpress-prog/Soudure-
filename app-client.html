@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Soudure Express</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{--gold:#c9a24b;--gold-hi:#f1d58a;--ivory:#f4ecd8;--muted:#9c917a;--line:rgba(201,162,75,.38)}
+*{box-sizing:border-box}
+body{font-family:Jost,"Segoe UI",Arial,sans-serif;background:radial-gradient(120% 45% at 50% 0,rgba(201,162,75,.14),transparent 65%) #000;color:var(--ivory);margin:0 auto;max-width:600px;min-height:100vh;line-height:1.45}
+header{padding:22px 14px 20px;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:21px;letter-spacing:.14em;color:var(--gold-hi);border:0;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,var(--gold),transparent) 1}
+.card{background:linear-gradient(180deg,#15130d,#0a0907);border:1px solid var(--line);border-radius:10px;padding:20px 18px;margin:18px 16px;box-shadow:0 14px 34px rgba(0,0,0,.7),inset 0 1px 0 rgba(241,213,138,.08)}
+h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--ivory);margin:.1em 0 .6em;letter-spacing:.01em}
+h2{font-size:29px;line-height:1.15}h3{font-size:24px}
+label{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+input,select{width:100%;padding:14px;margin:7px 0;border-radius:6px;border:1px solid rgba(201,162,75,.28);background:#15130e;color:var(--ivory);font:inherit;font-size:16px}
+input::placeholder{color:#7d735e}
+select{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23c9a24b' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 15px center}
+input:focus,select:focus{outline:none;border-color:var(--gold-hi);box-shadow:0 0 0 3px rgba(241,213,138,.18)}
+.btn{display:block;width:100%;margin-top:12px;padding:15px 14px;border:0;border-radius:6px;font:inherit;font-weight:600;font-size:16px;letter-spacing:.04em;color:#1a1303;background:linear-gradient(135deg,#f6dc94 0%,#c9a24b 48%,#8f6b1f 100%);box-shadow:0 8px 22px rgba(201,162,75,.22),inset 0 1px 0 rgba(255,255,255,.45);cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.g{background:linear-gradient(135deg,#fbf4de,#e3d2a4 55%,#bfa66a)}
+.btn:disabled{opacity:.6}
+button[style*="#333"]{background:transparent!important;color:var(--ivory)!important;border:1px solid var(--line)!important;box-shadow:none}
+#cam{position:relative;overflow:hidden;border-radius:8px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;letter-spacing:.06em}
+@media (prefers-reduced-motion:no-preference){#cam::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-100%);animation:sh 4.5s ease-in-out infinite}@keyframes sh{60%,100%{transform:translateX(100%)}}}
+.m{color:var(--muted);font-size:14px}
+.e{color:#e08a7a;font-size:14px;min-height:18px}
+.st{color:var(--gold-hi);font-weight:600}
+.hide{display:none}
+.row{padding:13px 0;border-bottom:1px solid #2a261c}
+.row:last-child{border-bottom:0}
+img.ph{display:block;max-width:100%;max-height:200px;border-radius:6px;border:1px solid var(--line);margin-top:8px}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}</style></head><body><header>🔥 SOUDURE EXPRESS</header>
+<div class="card" id="form"><h2>Besoin d’un soudeur urgent ?</h2>
+<label class="btn" id="cam" style="display:block;text-align:center;padding:28px 12px;font-size:20px"><span id="ct">📷 PRENDRE LE PROBLÈME EN PHOTO</span><input id="f" type="file" accept="image/*" capture="environment" hidden></label>
+<p class="m" style="text-align:center">Appuie ici : l’appareil photo s’ouvre. Ensuite tu envoies, et le Patron te donne le prix.</p>
+<div id="more" class="hide"><img id="pv" class="ph" alt="Photo du problème">
+<label class="m">Quel est le problème ?</label>
+<select id="p"><option>Portail gâté</option><option>Grille cassée</option><option>Serrure</option><option>Meuble en fer</option><option>Autre</option></select>
+<input id="d" placeholder="Décris le problème (facultatif)">
+<label class="m">Quartier</label>
+<select id="q"><option>Cocody</option><option>Yopougon</option><option>Adjamé</option><option>Plateau</option><option>Marcory</option></select>
+<input id="t" type="tel" placeholder="Ton numéro : 07 07 07 07 07">
+<label class="m">Paiement</label>
+<select id="m"><option>Espèces</option><option>Orange Money</option><option>Wave</option><option>MoMo</option></select>
+<div class="e" id="e"></div><button class="btn" id="go">ENVOYER AU PATRON</button></div></div>
+<div class="card hide" id="s"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getFirestore,collection,addDoc,doc,onSnapshot,updateDoc,setDoc,getDocs,query,where,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const db=getFirestore(initializeApp({apiKey:"AIzaSyDAbZRN_Vd1eSqi-T6myjOpK-MMXtm56dM",authDomain:"inas-soudure-express-9eb9c.firebaseapp.com",projectId:"inas-soudure-express-9eb9c",storageBucket:"inas-soudure-express-9eb9c.firebasestorage.app",messagingSenderId:"806062112524",appId:"1:806062112524:web:a72f6e5ef568ea45d15329"}));
+const $=id=>document.getElementById(id);
+const esc=s=>{const d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML};
+const num=t=>{t=String(t).replace(/\D/g,"");if(t.length===13&&t.startsWith("225"))t=t.slice(3);return t};
+const fmt=n=>Number(n).toLocaleString("fr-FR")+" FCFA";
+const LAB={attente:"🟡 Le Patron regarde ta photo et prépare le prix",devis:"💬 Le Patron te propose un prix",accepte:"🟢 Prix accepté, le Patron choisit ton soudeur",refuse:"❌ Prix refusé",verif:"🔍 Le Patron vérifie le travail",validee:"🟢 Soudeur choisi, il se prépare",enroute:"🚗 Soudeur en route",terminee:"✅ Travail terminé"};
+
+const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,640/i.width),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.6))};i.src=URL.createObjectURL(f)});
+let unsub=null;
+function track(id){localStorage.setItem("cmd",id);$("form").classList.add("hide");$("s").classList.remove("hide");
+if(unsub)unsub();let first=true;unsub=onSnapshot(doc(db,"commandes",id),d=>{const back=()=>{localStorage.removeItem("cmd");$("s").classList.add("hide");$("form").classList.remove("hide")};if(!d.exists()){back();return}const o=d.data();if(first){first=false;if((o.statut==="terminee"&&o.note)||o.statut==="refuse"){back();if(unsub)unsub();return}}
+let h="<h2>Ta commande</h2><div class='row'>"+esc(o.probleme)+(o.prix?" - "+fmt(o.prix):"")+(o.description?"<br>"+esc(o.description):"")+"<br><span class='m'>"+esc(o.quartier)+" · "+esc(o.paiement)+"</span></div><p class='st'>"+LAB[o.statut]+"</p>";
+if(o.soudeurNom)h+="<p>👷 Ton soudeur : <b>"+esc(o.soudeurNom)+"</b></p>";
+if(o.statut==="devis")h+="<p>Prix proposé : <b>"+fmt(o.prix)+"</b></p><button class='btn g' data-r='accepte'>✅ J’accepte le prix</button><button class='btn' style='background:#333;color:#fff' data-r='refuse'>❌ Je refuse</button>";if(o.statut==="terminee"){if(o.note)h+="<p>Merci ! Ta note : "+"⭐".repeat(o.note)+"</p>";else h+="<p>Note ton soudeur :</p>"+[1,2,3,4,5].map(n=>"<button class='btn' data-n='"+n+"'>"+"⭐".repeat(n)+"</button>").join("")}
+h+="<button class='btn' id='nw' style='background:#333;color:#fff'>Nouvelle commande</button>";$("s").innerHTML=h;
+$("nw").onclick=()=>{localStorage.removeItem("cmd");$("f").value="";$("more").classList.add("hide");$("ct").textContent="📷 PRENDRE LE PROBLÈME EN PHOTO";$("s").classList.add("hide");$("form").classList.remove("hide")};
+$("s").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>updateDoc(doc(db,"commandes",id),{statut:b.dataset.r}));$("s").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>updateDoc(doc(db,"commandes",id),{note:+b.dataset.n}))})}
+$("f").onchange=()=>{const f=$("f").files[0];if(!f)return;$("pv").src=URL.createObjectURL(f);$("more").classList.remove("hide");$("ct").textContent="📷 REPRENDRE LA PHOTO"};
+$("go").onclick=async()=>{const t=num($("t").value);$("e").textContent="";
+if(!$("f").files.length){$("e").textContent="Ajoute une photo du problème.";return}
+if(t.length!==10){$("e").textContent="Numéro invalide : 10 chiffres.";return}
+$("go").disabled=true;$("go").textContent="Envoi...";
+try{const pb=$("p").value;const photo=await shrink($("f").files[0]);
+const r=await addDoc(collection(db,"commandes"),{probleme:pb,prix:null,description:$("d").value.trim(),quartier:$("q").value,tel:t,paiement:$("m").value,photo,statut:"attente",soudeurId:null,soudeurNom:null,note:null,createdAt:serverTimestamp()});
+track(r.id)}catch(x){$("e").textContent="Erreur d’envoi, réessaie."}
+$("go").disabled=false;$("go").textContent="CONFIRMER MA COMMANDE"};
+if(localStorage.getItem("cmd"))track(localStorage.getItem("cmd"));
+</script></body></html>
